@@ -1,4 +1,4 @@
-# 時段決策系統 — 開會時間搶奪大賽 (20分鐘天課)
+# 時段決策系統
 
 本專案為結合 **GitHub Pages** 靜態網站託管與 **Google Sheets (Google Apps Script)** 雲端資料庫的互動式開會時段決策系統。
 

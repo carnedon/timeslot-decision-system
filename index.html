@@ -217,7 +217,7 @@
   <div class="fixed top-1/4 -right-28 w-[26rem] h-[26rem] bg-amber-500/15 rounded-full blur-[140px] pointer-events-none z-0"></div>
   <div class="fixed -bottom-32 left-1/4 w-[30rem] h-[30rem] bg-sky-500/20 rounded-full blur-[135px] pointer-events-none z-0"></div>
 
-  <!-- Main App Wrapper (No Top Header Bar) -->
+  <!-- Main App Wrapper -->
   <div class="relative z-10 min-h-screen flex flex-col justify-center max-w-5xl mx-auto px-4 sm:px-6 py-8">
 
     <!-- Floating Minimal Glass Switcher (Only visible after login) -->
@@ -343,7 +343,7 @@
             <div class="space-y-1.5">
               <p class="text-xs font-mono tracking-[0.25em] text-sky-400">星路壢乘課程組</p>
               <h1 class="text-3xl sm:text-4xl font-bold gold-gradient-text tracking-wider">時段分配系統</h1>
-              <p class="text-xs text-slate-400 tracking-widest">20分鐘天課</p>
+              <p class="text-xs text-slate-400 tracking-widest">20分鐘天課 · 星期一 / 星期四 / 其他自選</p>
             </div>
 
             <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 text-left pt-2">
@@ -395,27 +395,27 @@
             <p id="welcomeSubtext" class="text-xs text-slate-300"></p>
           </div>
 
-          <div id="voterStatusCard" class="glass-card px-4 py-3 min-w-[200px]"></div>
+          <div id="voterStatusCard" class="glass-card px-4 py-3 min-w-[210px]"></div>
         </div>
 
         <!-- Two-Column Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-          <!-- Left Column: The Voter's 2 Voted Slots (7 cols) -->
+          <!-- Left Column: Mon / Thu / Custom Self-Selection (7 cols) -->
           <div class="lg:col-span-7 glass-panel p-6 flex flex-col justify-between space-y-5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400">STEP 01</span>
-                <h3 class="text-lg font-bold text-white tracking-wider">選擇您的時段</h3>
+                <h3 class="text-lg font-bold text-white tracking-wider">自選星期一、星期四或其他時段</h3>
               </div>
               <span id="conflictRuleBadge" class="text-[11px] px-2.5 py-1 rounded-full font-mono"></span>
             </div>
 
-            <div id="voterSlotCardsContainer" class="grid grid-cols-1 gap-3.5"></div>
+            <div id="voterSlotCardsContainer" class="space-y-4"></div>
 
-            <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-white/10">
-              <span>• 無衝堂時段：選完立即公布</span>
-              <span>• 重疊時段：擲 30 面骰比大小，小者自動分配另一時段</span>
+            <div class="text-[11px] text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-2 border-t border-white/10">
+              <span>• 全員皆可自選星期一或星期四時段，或選「其他」自行輸入</span>
+              <span>• 若多人同選一時段：擲 30 面骰比大小，小者自動順延</span>
             </div>
           </div>
 
@@ -469,70 +469,63 @@
           </div>
 
           <div class="flex items-center gap-2.5 flex-wrap">
-            <div class="glass-card px-3.5 py-2 text-center">
-              <div class="text-[10px] font-mono text-slate-400">11/16 (一) ~ 11/18 (三)</div>
-              <div id="monClusterStatus" class="text-xs font-bold text-emerald-300 font-mono">0 / 2</div>
+            <div class="glass-card px-4 py-2 text-center">
+              <div class="text-[10px] font-mono text-slate-400">全體進度 (星期一 / 星期四 / 其他)</div>
+              <div id="allProgressStatus" class="text-xs font-bold text-amber-300 font-mono">0 / 6</div>
             </div>
-            <div class="glass-card px-3.5 py-2 text-center">
-              <div class="text-[10px] font-mono text-slate-400">11/19 (四)</div>
-              <div id="thuClusterStatus" class="text-xs font-bold text-amber-300 font-mono">0 / 4</div>
-            </div>
+            <span id="resultsRevealBadge" class="text-[11px] font-mono px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              全員選完後公布
+            </span>
           </div>
         </div>
 
+        <!-- Monday & Thursday Two-Column Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- Monday 11/16 Column -->
           <div class="glass-panel p-5 space-y-3.5">
             <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-              <h3 class="font-bold text-sm tracking-wider text-white">11/16 (一) 星期一時段</h3>
-              <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                無衝堂立即公布
+              <h3 class="font-bold text-sm tracking-wider text-white">
+                <i class="fa-regular fa-calendar text-sky-400 mr-1.5"></i>11/16 (一) 星期一時段
+              </h3>
+              <span id="monHeaderBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                六人皆可自選
               </span>
             </div>
             <div id="mondaySlotsList" class="space-y-2.5"></div>
           </div>
 
-          <!-- Tuesday 11/17 Column -->
-          <div class="glass-panel p-5 space-y-3.5">
-            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-              <h3 class="font-bold text-sm tracking-wider text-white">11/17 (二) 星期二時段 (7.~12.)</h3>
-              <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                1小時1單位 · 立即公布
-              </span>
-            </div>
-            <div id="tuesdaySlotsList" class="space-y-2.5"></div>
-          </div>
-
-          <!-- Wednesday 11/18 Column -->
-          <div class="glass-panel p-5 space-y-3.5">
-            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-              <h3 class="font-bold text-sm tracking-wider text-white">11/18 (三) 星期三時段</h3>
-              <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                無衝堂立即公布
-              </span>
-            </div>
-            <div id="wednesdaySlotsList" class="space-y-2.5"></div>
-          </div>
-
           <!-- Thursday 11/19 Column -->
           <div class="glass-panel p-5 space-y-3.5">
             <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-              <h3 class="font-bold text-sm tracking-wider text-white">11/19 (四) 星期四時段</h3>
+              <h3 class="font-bold text-sm tracking-wider text-white">
+                <i class="fa-regular fa-calendar text-amber-400 mr-1.5"></i>11/19 (四) 星期四時段
+              </h3>
               <span id="thuHeaderBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                全體選完後公布
+                六人皆可自選
               </span>
             </div>
             <div id="thursdaySlotsList" class="space-y-2.5"></div>
           </div>
         </div>
 
+        <!-- Custom Self-Entered Options Panel -->
+        <div id="customSlotsPanel" class="glass-panel p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <h3 class="text-sm font-bold text-starlight-champagne tracking-wider">
+              <i class="fa-solid fa-pen-to-square text-indigo-300 mr-1.5"></i>其他選項（自行輸入時段）
+            </h3>
+            <span id="customCountTag" class="text-[10px] font-mono text-slate-400">0 人選擇</span>
+          </div>
+          <div id="customSlotsList" class="space-y-2.5"></div>
+        </div>
+
         <!-- D30 Clash Log -->
         <div id="d30BattleLogPanel" class="glass-panel p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold gold-gradient-text tracking-wider">30 面骰對決結果</h3>
+            <h3 class="text-sm font-bold gold-gradient-text tracking-wider">30 面骰對決結果與總覽</h3>
             <span id="battleLogStatusTag" class="text-[10px] font-mono text-slate-400"></span>
           </div>
-          <div id="d30BattleLogContent" class="space-y-2.5"></div>
+          <div id="d30BattleLogContent" class="space-y-3"></div>
         </div>
       </section>
 
@@ -573,9 +566,9 @@
               <thead>
                 <tr class="border-b border-white/10 text-xs text-slate-400">
                   <th class="py-2.5 px-3">投票者</th>
-                  <th class="py-2.5 px-3">投選時段</th>
                   <th class="py-2.5 px-3">狀態</th>
-                  <th class="py-2.5 px-3">首選時段</th>
+                  <th class="py-2.5 px-3">自選類型</th>
+                  <th class="py-2.5 px-3">首選時段 / 自填內容</th>
                   <th class="py-2.5 px-3">30面骰點數</th>
                   <th class="py-2.5 px-3">最終分配</th>
                   <th class="py-2.5 px-3 text-right">操作</th>
@@ -670,12 +663,16 @@
   <!-- Firebase & Core Application Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. STATIC POLL DATA & USER ACCOUNTS DEFINITION
+    // 1. STATIC POLL DATA & USER ACCOUNTS DEFINITION (僅星期一 / 星期四 + 其他自填)
     // =========================================================================
+    const VOTER_IDS = ['115605506', '115605003', '115602535', '115601006', '115602511', '115605512'];
+    const ALL_FIXED_SLOT_IDS = ['slot_1', 'slot_2', 'slot_3', 'slot_4', 'slot_5', 'slot_6', 'slot_7', 'slot_8'];
+    const CUSTOM_SLOT_ID = 'custom';
+
     const TIME_SLOTS = [
       {
         id: 'slot_1',
@@ -683,9 +680,7 @@
         label: '11/16 Mon 19:00~20:00',
         shortTime: '19:00 ~ 20:00',
         dateStr: '11/16 (一)',
-        voteCount: 1,
-        voters: ['115605506'], // 北斗七星潭
-        isOverlappingSlot: false
+        voters: VOTER_IDS
       },
       {
         id: 'slot_2',
@@ -693,9 +688,7 @@
         label: '11/16 Mon 20:00~21:00',
         shortTime: '20:00 ~ 21:00',
         dateStr: '11/16 (一)',
-        voteCount: 1,
-        voters: ['115605506'], // 北斗七星潭
-        isOverlappingSlot: false
+        voters: VOTER_IDS
       },
       {
         id: 'slot_3',
@@ -703,9 +696,7 @@
         label: '11/16 Mon 21:00~22:00',
         shortTime: '21:00 ~ 22:00',
         dateStr: '11/16 (一)',
-        voteCount: 1,
-        voters: ['115605003'], // Albireo 天鵝座β
-        isOverlappingSlot: false
+        voters: VOTER_IDS
       },
       {
         id: 'slot_4',
@@ -713,9 +704,7 @@
         label: '11/16 Mon 22:00~23:00',
         shortTime: '22:00 ~ 23:00',
         dateStr: '11/16 (一)',
-        voteCount: 1,
-        voters: ['115605003'], // Albireo 天鵝座β
-        isOverlappingSlot: false
+        voters: VOTER_IDS
       },
       {
         id: 'slot_5',
@@ -723,9 +712,7 @@
         label: '11/19 Thu 20:00~21:00',
         shortTime: '20:00 ~ 21:00',
         dateStr: '11/19 (四)',
-        voteCount: 2,
-        voters: ['115602535', '115601006'], // 神聖彗星, 非洲之心宿二
-        isOverlappingSlot: true
+        voters: VOTER_IDS
       },
       {
         id: 'slot_6',
@@ -733,9 +720,7 @@
         label: '11/19 Thu 21:00~22:00',
         shortTime: '21:00 ~ 22:00',
         dateStr: '11/19 (四)',
-        voteCount: 3,
-        voters: ['115602535', '115601006', '115602511'], // 神聖彗星, 非洲之心宿二, Are You Sirus
-        isOverlappingSlot: true
+        voters: VOTER_IDS
       },
       {
         id: 'slot_7',
@@ -743,9 +728,7 @@
         label: '11/19 Thu 22:00~23:00',
         shortTime: '22:00 ~ 23:00',
         dateStr: '11/19 (四)',
-        voteCount: 2,
-        voters: ['115602511', '115605512'], // Are You Sirus, Pillars of Creation
-        isOverlappingSlot: true
+        voters: VOTER_IDS
       },
       {
         id: 'slot_8',
@@ -753,75 +736,9 @@
         label: '11/19 Thu 23:00~00:00',
         shortTime: '23:00 ~ 00:00',
         dateStr: '11/19 (四)',
-        voteCount: 1,
-        voters: ['115605512'], // Pillars of Creation
-        isOverlappingSlot: false // Only Pillars voted for 23-00, though Pillars is part of the Thu overlapping cluster
-      },
-      // 星期二 (11/17 Tue) 7.~12. (19:00~00:00) 1小時1單位加選時段（供原選星期一之成員選擇）
-      {
-        id: 'tue_1',
-        dayGroup: 'TUE',
-        label: '11/17 Tue 19:00~20:00 (7.~8.)',
-        shortTime: '19:00 ~ 20:00 (7.~8.)',
-        dateStr: '11/17 (二)',
-        voteCount: 1,
-        voters: ['115605506', '115605003'],
-        isOverlappingSlot: false
-      },
-      {
-        id: 'tue_2',
-        dayGroup: 'TUE',
-        label: '11/17 Tue 20:00~21:00 (8.~9.)',
-        shortTime: '20:00 ~ 21:00 (8.~9.)',
-        dateStr: '11/17 (二)',
-        voteCount: 1,
-        voters: ['115605506', '115605003'],
-        isOverlappingSlot: false
-      },
-      {
-        id: 'tue_3',
-        dayGroup: 'TUE',
-        label: '11/17 Tue 21:00~22:00 (9.~10.)',
-        shortTime: '21:00 ~ 22:00 (9.~10.)',
-        dateStr: '11/17 (二)',
-        voteCount: 1,
-        voters: ['115605506', '115605003'],
-        isOverlappingSlot: false
-      },
-      {
-        id: 'tue_4',
-        dayGroup: 'TUE',
-        label: '11/17 Tue 22:00~23:00 (10.~11.)',
-        shortTime: '22:00 ~ 23:00 (10.~11.)',
-        dateStr: '11/17 (二)',
-        voteCount: 1,
-        voters: ['115605506', '115605003'],
-        isOverlappingSlot: false
-      },
-      {
-        id: 'tue_5',
-        dayGroup: 'TUE',
-        label: '11/17 Tue 23:00~00:00 (11.~12.)',
-        shortTime: '23:00 ~ 00:00 (11.~12.)',
-        dateStr: '11/17 (二)',
-        voteCount: 1,
-        voters: ['115605506', '115605003'],
-        isOverlappingSlot: false
-      },
-      // 星期三 (11/18 Wed) 21:30~22:30 專屬時段 (Albireo 天鵝座β)
-      {
-        id: 'wed_1',
-        dayGroup: 'WED',
-        label: '11/18 Wed 21:30~22:30',
-        shortTime: '21:30 ~ 22:30',
-        dateStr: '11/18 (三)',
-        voteCount: 1,
-        voters: ['115605003'], // Albireo 天鵝座β
-        isOverlappingSlot: false
+        voters: VOTER_IDS
       }
     ];
-
-    const TUE_SLOT_IDS = ['tue_1', 'tue_2', 'tue_3', 'tue_4', 'tue_5'];
 
     const USERS = {
       '115605506': {
@@ -830,10 +747,8 @@
         realName: '邱宣綺',
         constellation: 'Ursa Major // 大熊座七星',
         role: 'voter',
-        cluster: 'MON_SOLO_1', // Independent pair of slots
-        votedSlots: ['slot_1', 'slot_2'],
-        canChooseTuesday: true,
-        tuesdaySlots: ['tue_1', 'tue_2', 'tue_3', 'tue_4', 'tue_5']
+        cluster: 'MON_THU_FREE',
+        votedSlots: ALL_FIXED_SLOT_IDS
       },
       '115605003': {
         studentId: '115605003',
@@ -841,10 +756,8 @@
         realName: '黃朗峰',
         constellation: 'Cygnus β // 輦道增七雙星',
         role: 'voter',
-        cluster: 'MON_SOLO_2', // Independent slots (Mon + Wed + Tue option)
-        votedSlots: ['slot_3', 'slot_4', 'wed_1'],
-        canChooseTuesday: true,
-        tuesdaySlots: ['tue_1', 'tue_2', 'tue_3', 'tue_4', 'tue_5']
+        cluster: 'MON_THU_FREE',
+        votedSlots: ALL_FIXED_SLOT_IDS
       },
       '115602535': {
         studentId: '115602535',
@@ -852,8 +765,8 @@
         realName: '黃紹喆',
         constellation: 'Comet Halley // 聖潔長尾彗星',
         role: 'voter',
-        cluster: 'THU_OVERLAP',
-        votedSlots: ['slot_5', 'slot_6']
+        cluster: 'MON_THU_FREE',
+        votedSlots: ALL_FIXED_SLOT_IDS
       },
       '115601006': {
         studentId: '115601006',
@@ -861,8 +774,8 @@
         realName: '陳宇洋',
         constellation: 'Antares α Sco // 天蠍座阿爾法紅超巨星',
         role: 'voter',
-        cluster: 'THU_OVERLAP',
-        votedSlots: ['slot_5', 'slot_6']
+        cluster: 'MON_THU_FREE',
+        votedSlots: ALL_FIXED_SLOT_IDS
       },
       '115602511': {
         studentId: '115602511',
@@ -870,8 +783,8 @@
         realName: '李穎瀅',
         constellation: 'Sirius α CMa // 大犬座天狼星',
         role: 'voter',
-        cluster: 'THU_OVERLAP',
-        votedSlots: ['slot_6', 'slot_7']
+        cluster: 'MON_THU_FREE',
+        votedSlots: ALL_FIXED_SLOT_IDS
       },
       '115605512': {
         studentId: '115605512',
@@ -879,8 +792,8 @@
         realName: '張新樂',
         constellation: 'Eagle Nebula M16 // 創世之柱星雲',
         role: 'voter',
-        cluster: 'THU_OVERLAP',
-        votedSlots: ['slot_7', 'slot_8']
+        cluster: 'MON_THU_FREE',
+        votedSlots: ALL_FIXED_SLOT_IDS
       },
       '114607505': {
         studentId: '114607505',
@@ -900,36 +813,28 @@
       }
     };
 
-    const VOTER_IDS = ['115605506', '115605003', '115602535', '115601006', '115602511', '115605512'];
-    const THU_CLUSTER_IDS = ['115602535', '115601006', '115602511', '115605512'];
-
     // =========================================================================
     // 2. APPLICATION STATE & GOOGLE SHEETS DATABASE + FIREBASE + LOCAL SYNC
     // =========================================================================
-    // 綁定之 Google Sheets 資料庫資訊 (時段決策系統_資料庫)
     const GOOGLE_SHEET_ID = '14aPkJxFY13HbSLrWFiOVGhuJkaDaGzVVjJUwYcKAIGA';
-    const GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/14aPkJxFY13HbSLrWFiOVGhuJkaDaGzVVjJUwYcKAIGA/edit';
-    const STORAGE_KEY_STATE = 'interstellar_timeslot_d30_state_v1';
+    const STORAGE_KEY_STATE = 'interstellar_timeslot_d30_state_v2';
     const STORAGE_KEY_GAS_URL = 'interstellar_timeslot_gas_url_v1';
-
-    // 若已部署 Google Apps Script Web App，可在此填入預設網址或透過管理後台設定
     const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxhTmAsqIv0Bz8C0S0sRTO5LmdBsK2wlhNzrPZPock39sbxe-XaAHJEdTsw2LNeYiY/exec';
 
     let currentUser = null;
     let activeTab = 'vote';
     let selectedSlotDraft = null;
-    let tuesdayMenuExpanded = false;
+    let customSlotDraft = '';
     let isRollingD30 = false;
     let audioEnabled = true;
     let gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
 
-    // Default shared state
     function createInitialState() {
       return {
         selections: {
-          // studentId: { chosenSlot: 'slot_x', backupSlot: 'slot_y', d30Roll: number|null, timestamp: number }
+          // studentId: { chosenSlot: 'slot_1'..'slot_8'|'custom', customText: string, d30Roll: number, timestamp: number }
         },
-        forceRevealThu: false,
+        forceRevealThu: false, // Retained key name for full Google Apps Script compatibility
         lastUpdated: Date.now()
       };
     }
@@ -937,8 +842,16 @@
     let appState = createInitialState();
     let db = null;
     let auth = null;
-    let firestoreReady = false;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'interstellar-timeslot-d30';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function loadLocalCache() {
       try {
@@ -998,6 +911,10 @@
         }
         return;
       }
+      // Avoid overwriting the screen while the user is actively typing in custom input
+      const activeEl = document.activeElement;
+      const isTypingCustom = activeEl && activeEl.id === 'customSlotInput';
+
       try {
         const res = await fetch(gasWebAppUrl + '?action=getState&t=' + Date.now(), {
           method: 'GET',
@@ -1017,7 +934,9 @@
           if (statusText) {
             statusText.textContent = 'Google 試算表同步成功 (' + new Date().toLocaleTimeString() + ')';
           }
-          renderAllViews();
+          if (!isTypingCustom) {
+            renderAllViews();
+          }
         }
       } catch (err) {
         console.warn('Google Sheets API sync fallback:', err);
@@ -1060,28 +979,26 @@
 
     window.exportSelectionsCsv = function() {
       const alloc = computeAllocationResult();
-      const headers = ['studentId', 'nickname', 'constellation', 'role', 'cluster', 'votedSlots', 'chosenSlot', 'chosenSlotLabel', 'backupSlot', 'd30Roll', 'finalAssignedSlot', 'status', 'timestamp'];
+      const headers = ['studentId', 'nickname', 'realName', 'role', 'chosenSlot', 'chosenSlotLabel', 'customText', 'd30Roll', 'finalAssignedSlot', 'status', 'timestamp'];
       const rows = Object.keys(USERS).map(uid => {
         const u = USERS[uid];
         const rec = appState.selections[uid] || {};
-        const resolved = u.cluster === 'THU_OVERLAP' ? alloc.resolvedUserMap[uid] : alloc.userFinalSlot[uid];
+        const resolved = alloc.resolvedUserMap[uid];
         return [
           u.studentId,
           '"' + (u.nickname || '').replace(/"/g, '""') + '"',
-          '"' + (u.constellation || '').replace(/"/g, '""') + '"',
+          '"' + (u.realName || '').replace(/"/g, '""') + '"',
           u.role,
-          u.cluster,
-          '"' + (u.votedSlots || []).join(', ') + '"',
           rec.chosenSlot || '',
-          rec.chosenSlot ? '"' + getSlotLabel(rec.chosenSlot) + '"' : '',
-          rec.backupSlot || '',
+          rec.chosenSlot ? '"' + getSlotLabel(rec.chosenSlot, rec.customText).replace(/"/g, '""') + '"' : '',
+          '"' + (rec.customText || '').replace(/"/g, '""') + '"',
           rec.d30Roll ?? '',
-          resolved?.slotId ? '"' + getSlotLabel(resolved.slotId) + '"' : '',
+          resolved?.slotId ? '"' + getSlotLabel(resolved.slotId, resolved.customText).replace(/"/g, '""') + '"' : '',
           u.role === 'admin' ? 'ADMIN' : (rec.chosenSlot ? 'COMPLETED' : 'PENDING'),
           rec.timestamp ? new Date(rec.timestamp).toISOString() : ''
         ].join(',');
       });
-      const csvBody = [headers.join(','), ...rows].join(String.fromCharCode(10));
+      const csvBody = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csvBody], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1125,7 +1042,6 @@
           onSnapshot(
             stateDocRef,
             (snapshot) => {
-              firestoreReady = true;
               updateSyncBadge(true, 'Cloud Sync');
               if (snapshot.exists()) {
                 const data = snapshot.data();
@@ -1138,7 +1054,10 @@
               } else {
                 saveAppState();
               }
-              renderAllViews();
+              const activeEl = document.activeElement;
+              if (!activeEl || activeEl.id !== 'customSlotInput') {
+                renderAllViews();
+              }
             },
             (err) => {
               console.warn('Firestore snapshot fallback to session state:', err);
@@ -1213,9 +1132,7 @@
         } else if (type === 'win') {
           synth.triggerAttackRelease(['D4', 'F#4', 'A4', 'D5', 'F#5'], '4n');
         }
-      } catch (err) {
-        // Ignore audio errors on restricted devices
-      }
+      } catch (err) {}
     }
 
     window.toggleAudio = function() {
@@ -1230,317 +1147,208 @@
     };
 
     // =========================================================================
-    // 4. OVERLAPPING TIME-SLOT & D30 RESOLUTION ALGORITHM
+    // 4. GENERALIZED MON / THU / CUSTOM ALLOCATION & D30 RESOLUTION ENGINE
     // =========================================================================
+    function getSlotById(slotId) {
+      return TIME_SLOTS.find(s => s.id === slotId);
+    }
+
+    function getSlotLabel(slotId, customText) {
+      if (slotId === CUSTOM_SLOT_ID) {
+        const txt = (customText || '').trim();
+        return txt ? `其他：${txt}` : '其他（自行輸入）';
+      }
+      const s = getSlotById(slotId);
+      return s ? s.label : slotId;
+    }
+
+    function getSlotShort(slotId, customText) {
+      if (slotId === CUSTOM_SLOT_ID) {
+        const txt = (customText || '').trim();
+        return txt ? `其他：${txt}` : '其他（自行輸入）';
+      }
+      const s = getSlotById(slotId);
+      return s ? `${s.dateStr} ${s.shortTime}` : slotId;
+    }
+
+    function getDayTypeLabel(slotId) {
+      if (slotId === CUSTOM_SLOT_ID) return '其他自填';
+      const s = getSlotById(slotId);
+      if (!s) return '其他';
+      return s.dayGroup === 'MON' ? '星期一 (11/16)' : '星期四 (11/19)';
+    }
+
+    function getResultDisplayName(u) {
+      if (!u) return '--';
+      return u.realName ? `${u.nickname} (${u.realName})` : u.nickname;
+    }
+
     /**
-     * Evaluates the current selections and D30 rolls to compute:
-     * - Which slots are immediately published (Monday non-conflicting slots, or slots with 0 overlap)
-     * - Whether the Thursday overlapping cluster is ready to reveal (all 4 Thursday voters finished or admin forced reveal)
-     * - Exact resolution of the Thursday cluster so every voter gets one of their 2 voted slots based on D30 rolls!
+     * Generalized conflict resolution for all 6 voters:
+     * 1. Voters who picked 'custom' keep their custom self-entered time directly.
+     * 2. Voters who picked a Mon/Thu slot are grouped by chosenSlot:
+     *    - Sole chooser wins their slot immediately without clash.
+     *    - Multiple choosers compare D30 rolls (highest roll wins that slot).
+     *    - Runners-up (sorted by D30 roll descending) are automatically assigned to
+     *      the nearest available slot on the same day first, or the remaining day if full.
+     * 3. Results are publicly revealed once all 6 voters complete (or Admin toggles Force Reveal).
      */
     function computeAllocationResult() {
       const sel = appState.selections || {};
-      const finalSlotToUser = {}; // slotId -> { studentId, status: 'CONFIRMED'|'WON_D30'|'BACKUP_ASSIGNED', d30Roll, note }
-      const userFinalSlot = {};   // studentId -> { slotId, status, d30Roll, note }
+      const completedIds = VOTER_IDS.filter(id => Boolean(sel[id] && sel[id].chosenSlot));
+      const allCompleted = completedIds.length === VOTER_IDS.length;
+      const isRevealed = allCompleted || Boolean(appState.forceRevealThu);
+
+      const resolvedSlotMap = {};  // slotId -> { studentId, status, d30Roll, note }
+      const resolvedUserMap = {};  // studentId -> { slotId, customText, status, d30Roll, note }
+      const customEntries = [];    // [{ studentId, customText, d30Roll, note }]
       const battleLogs = [];
 
-      // 1. Resolve Monday Independent Voters (115605506 北斗七星潭 & 115605003 Albireo 天鵝座β)
-      ['115605506', '115605003'].forEach((uid) => {
-        const record = sel[uid];
-        if (record && record.chosenSlot) {
-          finalSlotToUser[record.chosenSlot] = {
+      const slotGroups = {};       // fixedSlotId -> [uid, ...]
+      const occupiedSlots = new Set();
+
+      // Step 1: Partition completed voters into Custom vs Fixed Mon/Thu slots
+      completedIds.forEach(uid => {
+        const rec = sel[uid];
+        if (rec.chosenSlot === CUSTOM_SLOT_ID || !getSlotById(rec.chosenSlot)) {
+          const customText = rec.chosenSlot === CUSTOM_SLOT_ID
+            ? (rec.customText || '').trim()
+            : String(rec.chosenSlot);
+          const entry = {
             studentId: uid,
-            status: 'IMMEDIATE',
-            d30Roll: record.d30Roll || null,
-            note: '獨立時段無衝堂，選完立即公布'
+            slotId: CUSTOM_SLOT_ID,
+            customText,
+            status: 'CUSTOM',
+            d30Roll: rec.d30Roll || null,
+            note: '自行輸入其他時段'
           };
-          userFinalSlot[uid] = {
-            slotId: record.chosenSlot,
-            status: 'IMMEDIATE',
-            d30Roll: record.d30Roll || null,
-            note: '獨立時段無衝堂，立即確認'
-          };
+          resolvedUserMap[uid] = entry;
+          customEntries.push(entry);
+        } else {
+          if (!slotGroups[rec.chosenSlot]) slotGroups[rec.chosenSlot] = [];
+          slotGroups[rec.chosenSlot].push(uid);
         }
       });
 
-      // 2. Check if Thursday Overlapping Group is ready to reveal
-      const thuCompletedIds = THU_CLUSTER_IDS.filter(id => Boolean(sel[id] && sel[id].chosenSlot));
-      const allThuCompleted = thuCompletedIds.length === THU_CLUSTER_IDS.length;
-      const isThuRevealed = allThuCompleted || Boolean(appState.forceRevealThu);
+      // Step 2: Resolve primary winners for each chosen Mon/Thu slot
+      const displacedQueue = []; // { uid, wantedSlotId, d30Roll, winnerId, winnerRoll }
 
-      // Even if not publicly revealed yet, we compute the resolution for Admin preview & for when revealed
-      const resolvedSlotMap = {};
-      const resolvedUserMap = {};
+      Object.keys(slotGroups).forEach(slotId => {
+        const contenders = slotGroups[slotId].slice().sort((a, b) => {
+          const ra = sel[a]?.d30Roll || 0;
+          const rb = sel[b]?.d30Roll || 0;
+          if (rb !== ra) return rb - ra;
+          return (sel[a]?.timestamp || 0) - (sel[b]?.timestamp || 0);
+        });
 
-      // Group A: 神聖彗星 (115602535) & 非洲之心宿二 (115601006) -> Both voted for slot_5 (20-21) & slot_6 (21-22)
-      const uComet = sel['115602535'];
-      const uAntares = sel['115601006'];
-      let slot6ContenderFromPair = null; // Who from Pair (Comet/Antares) wants or gets pushed to slot_6 (21-22)
+        const winnerId = contenders[0];
+        const winnerRoll = sel[winnerId]?.d30Roll || 0;
+        occupiedSlots.add(slotId);
 
-      if (uComet && uAntares) {
-        if (uComet.chosenSlot !== uAntares.chosenSlot) {
-          // No clash between Comet and Antares!
-          resolvedUserMap['115602535'] = {
-            slotId: uComet.chosenSlot,
-            status: 'NO_CLASH_IN_PAIR',
-            d30Roll: uComet.d30Roll,
-            note: '與同組投票者選擇不同時段，無須爭搶'
+        if (contenders.length === 1) {
+          resolvedSlotMap[slotId] = {
+            studentId: winnerId,
+            slotId,
+            status: 'NO_CLASH',
+            d30Roll: winnerRoll,
+            note: '無衝堂，直接獲得首選時段'
           };
-          resolvedUserMap['115601006'] = {
-            slotId: uAntares.chosenSlot,
-            status: 'NO_CLASH_IN_PAIR',
-            d30Roll: uAntares.d30Roll,
-            note: '與同組投票者選擇不同時段，無須爭搶'
-          };
-          slot6ContenderFromPair = uComet.chosenSlot === 'slot_6' ? '115602535' : '115601006';
-          battleLogs.push({
-            title: '【11/19 20:00~21:00 & 21:00~22:00 雙星分流】',
-            detail: `「神聖彗星」選擇 ${ getSlotLabel(uComet.chosenSlot) }，「非洲之心宿二」選擇 ${ getSlotLabel(uAntares.chosenSlot) }，雙方巧妙避開首選衝突！`,
-            type: 'peace'
-          });
+          resolvedUserMap[winnerId] = resolvedSlotMap[slotId];
         } else {
-          // Both picked the SAME slot (either both slot_5 or both slot_6)! Compare their D30 rolls!
-          const contestedSlot = uComet.chosenSlot;
-          const otherSlot = contestedSlot === 'slot_5' ? 'slot_6' : 'slot_5';
-          const rollComet = uComet.d30Roll || 0;
-          const rollAntares = uAntares.d30Roll || 0;
-
-          const winnerId = rollComet >= rollAntares ? '115602535' : '115601006';
-          const loserId = winnerId === '115602535' ? '115601006' : '115602535';
-          const winnerRoll = winnerId === '115602535' ? rollComet : rollAntares;
-          const loserRoll = winnerId === '115602535' ? rollAntares : rollComet;
-
-          resolvedUserMap[winnerId] = {
-            slotId: contestedSlot,
+          resolvedSlotMap[slotId] = {
+            studentId: winnerId,
+            slotId,
             status: 'WON_D30',
             d30Roll: winnerRoll,
             note: `D30 擲出 ${winnerRoll} 點勝出，奪得首選時段`
           };
-          resolvedUserMap[loserId] = {
-            slotId: otherSlot,
-            status: 'BACKUP_ASSIGNED',
-            d30Roll: loserRoll,
-            note: `D30 擲出 ${loserRoll} 點惜敗，自動分配至另一投選時段`
-          };
+          resolvedUserMap[winnerId] = resolvedSlotMap[slotId];
 
-          slot6ContenderFromPair = contestedSlot === 'slot_6' ? winnerId : loserId;
-
-          battleLogs.push({
-            title: `【D30 對決】${getSlotLabel(contestedSlot)} 搶奪戰`,
-            detail: `${USERS[winnerId].nickname} (🎲 ${winnerRoll} 點) 擊敗 ${USERS[loserId].nickname} (🎲 ${loserRoll} 點)！${USERS[winnerId].nickname} 獲得 ${getSlotShort(contestedSlot)}，${USERS[loserId].nickname} 自動分配至 ${getSlotShort(otherSlot)}。`,
-            type: 'clash'
-          });
-        }
-      } else if (uComet || uAntares) {
-        // Only one of the pair has voted so far (for partial preview)
-        const activeId = uComet ? '115602535' : '115601006';
-        const rec = sel[activeId];
-        resolvedUserMap[activeId] = {
-          slotId: rec.chosenSlot,
-          status: 'PENDING_PARTNER',
-          d30Roll: rec.d30Roll,
-          note: '等待同組重疊投票者完成選擇'
-        };
-        if (rec.chosenSlot === 'slot_6') slot6ContenderFromPair = activeId;
-      }
-
-      // Note on mathematically valid full matching for Thursday:
-      // Notice that Comet (20-21, 21-22) and Antares (20-21, 21-22) ONLY have slots 20-21 and 21-22.
-      // Together, the two of them MUST occupy both 20-21 (slot_5) and 21-22 (slot_6) if everyone gets 1 distinct slot,
-      // OR if Are You Sirus (21-22, 22-23) competes for 21-22 (slot_6):
-      // Let's handle Are You Sirus (115602511) & Pillars of Creation (115605512) with full D30 comparison!
-      const uSirus = sel['115602511'];
-      const uPillars = sel['115605512'];
-
-      if (uSirus) {
-        if (uSirus.chosenSlot === 'slot_6') {
-          // Sirus wants 21:00~22:00!
-          // Check if someone from Comet/Antares is on slot_6
-          if (slot6ContenderFromPair && resolvedUserMap[slot6ContenderFromPair]) {
-            const pairUserId = slot6ContenderFromPair;
-            const pairRoll = sel[pairUserId]?.d30Roll || 0;
-            const sirusRoll = uSirus.d30Roll || 0;
-
-            // Compare Sirus vs the holder of slot_6
-            // Note: Since Comet & Antares only have [slot_5, slot_6], if Sirus wins slot_6 AND both Comet & Antares also need slots,
-            // we log the 3-way D30 clash on 21:00~22:00!
-            if (sirusRoll > pairRoll && !(uComet && uAntares)) {
-              // If only one of Comet/Antares voted and Sirus beat them, push that person to slot_5
-              resolvedUserMap['115602511'] = {
-                slotId: 'slot_6',
-                status: 'WON_D30',
-                d30Roll: sirusRoll,
-                note: `於 21:00~22:00 擲出 ${sirusRoll} 點勝出`
-              };
-              resolvedUserMap[pairUserId] = {
-                slotId: 'slot_5',
-                status: 'BACKUP_ASSIGNED',
-                d30Roll: pairRoll,
-                note: `於 21:00~22:00 擲出 ${pairRoll} 點，自動移至 20:00~21:00`
-              };
-            } else {
-              // Both Comet & Antares occupy {20-21, 21-22}, or pair holder rolled higher
-              const reasonText = (sirusRoll <= pairRoll)
-                ? `於 21:00~22:00 D30 對決 (${sirusRoll} 點 vs ${USERS[pairUserId].nickname} ${pairRoll} 點) 未勝出，自動分配至另一時段 22:00~23:00`
-                : `因 20:00~22:00 區間由神聖彗星與非洲之心宿二雙向綁定，系統依連鎖相容法則將您分配至 22:00~23:00（保留高點數 ${sirusRoll} 點優勢迎戰下一時段）`;
-
-              resolvedUserMap['115602511'] = {
-                slotId: 'slot_7',
-                status: sirusRoll <= pairRoll ? 'BACKUP_ASSIGNED' : 'CHAIN_SHIFTED',
-                d30Roll: sirusRoll,
-                note: reasonText
-              };
-
-              battleLogs.push({
-                title: `【D30 對決】11/19 Thu 21:00~22:00 三方星域交會`,
-                detail: `Are You Sirus (🎲 ${sirusRoll} 點) 與 ${USERS[pairUserId].nickname} (🎲 ${pairRoll} 點) 競逐 21:00~22:00。最終由 ${USERS[pairUserId].nickname} 駐留 21:00~22:00，Are You Sirus 轉入其另一投選時段 22:00~23:00。`,
-                type: 'clash'
-              });
-            }
-          } else {
-            resolvedUserMap['115602511'] = {
-              slotId: 'slot_6',
-              status: 'WON_D30',
-              d30Roll: uSirus.d30Roll,
-              note: '選擇 21:00~22:00'
-            };
-          }
-        } else {
-          // Sirus directly chose slot_7 (22:00~23:00)
-          resolvedUserMap['115602511'] = {
-            slotId: 'slot_7',
-            status: 'CONFIRMED',
-            d30Roll: uSirus.d30Roll,
-            note: '首選 22:00~23:00'
-          };
-        }
-      }
-
-      // Now resolve Pillars of Creation (115605512) who voted for slot_7 (22-23) and slot_8 (23-00)
-      if (uPillars) {
-        const sirusAssignedSlot7 = resolvedUserMap['115602511']?.slotId === 'slot_7';
-        if (uPillars.chosenSlot === 'slot_8') {
-          // Pillars picked 23:00~00:00 (no one else even voted for 23:00~00:00!)
-          resolvedUserMap['115605512'] = {
-            slotId: 'slot_8',
-            status: 'IMMEDIATE_OR_NO_CLASH',
-            d30Roll: uPillars.d30Roll,
-            note: '選擇 23:00~00:00 無人競爭，穩居該時段'
-          };
-          battleLogs.push({
-            title: `【11/19 Thu 23:00~00:00 創世之柱獨享星域】`,
-            detail: `Pillars of Creation 直接選擇 23:00~00:00，與 Are You Sirus 完全無衝突！`,
-            type: 'peace'
-          });
-        } else {
-          // Pillars picked slot_7 (22:00~23:00)
-          if (sirusAssignedSlot7 && uSirus) {
-            const sirusRoll = uSirus.d30Roll || 0;
-            const pillarsRoll = uPillars.d30Roll || 0;
-            const sirusChose7Directly = uSirus.chosenSlot === 'slot_7';
-
-            if (sirusChose7Directly) {
-              // Direct head-to-head on 22:00~23:00!
-              if (pillarsRoll > sirusRoll && resolvedUserMap['115602535']?.slotId !== 'slot_6' && resolvedUserMap['115601006']?.slotId !== 'slot_6') {
-                // Pillars wins 22-23 and Sirus can go to 21-22 if 21-22 is free
-                resolvedUserMap['115605512'] = {
-                  slotId: 'slot_7',
-                  status: 'WON_D30',
-                  d30Roll: pillarsRoll,
-                  note: `D30 擲出 ${pillarsRoll} 點勝出，獲得 22:00~23:00`
-                };
-                resolvedUserMap['115602511'] = {
-                  slotId: 'slot_6',
-                  status: 'BACKUP_ASSIGNED',
-                  d30Roll: sirusRoll,
-                  note: `D30 擲出 ${sirusRoll} 點惜敗，自動分配至 21:00~22:00`
-                };
-              } else {
-                // Compare D30 rolls for 22:00~23:00
-                const winnerIsSirus = sirusRoll >= pillarsRoll;
-                resolvedUserMap['115605512'] = {
-                  slotId: 'slot_8',
-                  status: 'BACKUP_ASSIGNED',
-                  d30Roll: pillarsRoll,
-                  note: winnerIsSirus
-                    ? `於 22:00~23:00 D30 對決 (${pillarsRoll} 點 vs Are You Sirus ${sirusRoll} 點) 惜敗，自動分配至另一時段 23:00~00:00`
-                    : `D30 擲出 ${pillarsRoll} 點，因前序 20:00~22:00 時段已滿載，系統自動調配至專屬時段 23:00~00:00`
-                };
-                battleLogs.push({
-                  title: `【D30 對決】11/19 Thu 22:00~23:00 搶奪戰`,
-                  detail: `Are You Sirus (🎲 ${sirusRoll} 點) 與 Pillars of Creation (🎲 ${pillarsRoll} 點) 交鋒！最終 Are You Sirus 分配至 22:00~23:00，Pillars of Creation 分配至另一投選時段 23:00~00:00。`,
-                  type: 'clash'
-                });
-              }
-            } else {
-              // Sirus was shifted from 21-22 to 22-23; Pillars moves to 23-00
-              resolvedUserMap['115605512'] = {
-                slotId: 'slot_8',
-                status: 'BACKUP_ASSIGNED',
-                d30Roll: pillarsRoll,
-                note: `與 Are You Sirus (🎲 ${sirusRoll} 點) 發生連鎖時段疊合，自動分配至另一投選時段 23:00~00:00`
-              };
-              battleLogs.push({
-                title: `【D30 連鎖遞補】11/19 Thu 22:00~23:00 & 23:00~00:00`,
-                detail: `Pillars of Creation (🎲 ${pillarsRoll} 點) 與 Are You Sirus (🎲 ${sirusRoll} 點) 進行時段調配，Are You Sirus 入駐 22:00~23:00，Pillars of Creation 自動分配至 23:00~00:00。`,
-                type: 'clash'
-              });
-            }
-          } else {
-            resolvedUserMap['115605512'] = {
-              slotId: 'slot_7',
-              status: 'WON_D30',
-              d30Roll: uPillars.d30Roll,
-              note: '獲得首選時段 22:00~23:00'
-            };
-          }
-        }
-      }
-
-      // Populate resolvedSlotMap for Thursday
-      Object.keys(resolvedUserMap).forEach((uid) => {
-        const info = resolvedUserMap[uid];
-        if (info && info.slotId) {
-          resolvedSlotMap[info.slotId] = {
-            studentId: uid,
-            ...info
-          };
-          if (isThuRevealed) {
-            finalSlotToUser[info.slotId] = {
-              studentId: uid,
-              ...info
-            };
-            userFinalSlot[uid] = info;
+          for (let i = 1; i < contenders.length; i++) {
+            const loserId = contenders[i];
+            displacedQueue.push({
+              uid: loserId,
+              wantedSlotId: slotId,
+              d30Roll: sel[loserId]?.d30Roll || 0,
+              winnerId,
+              winnerRoll
+            });
           }
         }
       });
+
+      // Step 3: Reassign displaced voters (highest D30 roll first) to nearest free slot
+      displacedQueue.sort((a, b) => b.d30Roll - a.d30Roll);
+
+      const clashSummaries = {}; // wantedSlotId -> [{ loserId, loserRoll, assignedSlotId }]
+
+      displacedQueue.forEach(item => {
+        const wantedSlot = getSlotById(item.wantedSlotId);
+        const wantedIdx = TIME_SLOTS.findIndex(s => s.id === item.wantedSlotId);
+
+        // Prefer free slots in the same dayGroup sorted by proximity, then the other dayGroup
+        const freeSameDay = TIME_SLOTS
+          .map((s, idx) => ({ s, idx }))
+          .filter(({ s }) => s.dayGroup === wantedSlot.dayGroup && !occupiedSlots.has(s.id))
+          .sort((a, b) => Math.abs(a.idx - wantedIdx) - Math.abs(b.idx - wantedIdx));
+
+        const freeOtherDay = TIME_SLOTS
+          .map((s, idx) => ({ s, idx }))
+          .filter(({ s }) => s.dayGroup !== wantedSlot.dayGroup && !occupiedSlots.has(s.id));
+
+        const pick = freeSameDay[0] || freeOtherDay[0];
+        if (pick) {
+          const assignedId = pick.s.id;
+          occupiedSlots.add(assignedId);
+          resolvedSlotMap[assignedId] = {
+            studentId: item.uid,
+            slotId: assignedId,
+            status: 'BACKUP_ASSIGNED',
+            d30Roll: item.d30Roll,
+            note: `於 ${getSlotShort(item.wantedSlotId)} 擲出 ${item.d30Roll} 點惜敗，自動順延分配至 ${getSlotShort(assignedId)}`
+          };
+          resolvedUserMap[item.uid] = resolvedSlotMap[assignedId];
+
+          if (!clashSummaries[item.wantedSlotId]) clashSummaries[item.wantedSlotId] = [];
+          clashSummaries[item.wantedSlotId].push({
+            loserId: item.uid,
+            loserRoll: item.d30Roll,
+            assignedSlotId: assignedId
+          });
+        }
+      });
+
+      // Build readable battle logs for every contested slot
+      Object.keys(clashSummaries).forEach(slotId => {
+        const winnerInfo = resolvedSlotMap[slotId];
+        const winnerName = getResultDisplayName(USERS[winnerInfo.studentId]);
+        const losersDesc = clashSummaries[slotId].map(l =>
+          `${getResultDisplayName(USERS[l.loserId])} (🎲 ${l.loserRoll} 點) → 順延至 ${getSlotShort(l.assignedSlotId)}`
+        ).join('；');
+
+        battleLogs.push({
+          title: `【D30 對決】${getSlotLabel(slotId)} 搶奪戰`,
+          detail: `${winnerName} (🎲 ${winnerInfo.d30Roll} 點) 勝出獲得首選！${losersDesc}。`,
+          type: 'clash'
+        });
+      });
+
+      // Publicly exposed maps (empty until all 6 finish or admin forces reveal)
+      const finalSlotToUser = isRevealed ? { ...resolvedSlotMap } : {};
+      const userFinalSlot = isRevealed ? { ...resolvedUserMap } : {};
 
       return {
         finalSlotToUser,
         userFinalSlot,
         resolvedSlotMap,
         resolvedUserMap,
-        thuCompletedCount: thuCompletedIds.length,
-        allThuCompleted,
-        isThuRevealed,
+        customEntries,
+        completedCount: completedIds.length,
+        totalVoters: VOTER_IDS.length,
+        allCompleted,
+        isRevealed,
         battleLogs
       };
-    }
-
-    function getSlotById(slotId) {
-      return TIME_SLOTS.find(s => s.id === slotId);
-    }
-    function getSlotLabel(slotId) {
-      const s = getSlotById(slotId);
-      return s ? s.label : slotId;
-    }
-    function getSlotShort(slotId) {
-      const s = getSlotById(slotId);
-      return s ? `${s.dateStr} ${s.shortTime}` : slotId;
-    }
-    function getResultDisplayName(u) {
-      if (!u) return '--';
-      return u.realName ? `${u.nickname} (${u.realName})` : u.nickname;
     }
 
     // =========================================================================
@@ -1565,8 +1373,9 @@
       const user = USERS[studentId];
       if (!user) return;
       currentUser = user;
-      selectedSlotDraft = appState.selections[studentId]?.chosenSlot || null;
-      tuesdayMenuExpanded = Boolean(selectedSlotDraft && selectedSlotDraft.startsWith('tue_'));
+      const existing = appState.selections[studentId];
+      selectedSlotDraft = existing?.chosenSlot || null;
+      customSlotDraft = existing?.customText || '';
 
       playCosmicSound('login');
 
@@ -1600,6 +1409,7 @@
     window.logoutUser = function() {
       currentUser = null;
       selectedSlotDraft = null;
+      customSlotDraft = '';
       document.getElementById('floatingNav').classList.add('hidden');
       document.getElementById('studentIdInput').value = '';
       showSection('viewLogin');
@@ -1645,62 +1455,92 @@
     }
 
     // =========================================================================
-    // 6. VOTER SELECTION & D30 ROLL INTERACTION
+    // 6. VOTER SELECTION, CUSTOM INPUT & D30 ROLL INTERACTION
     // =========================================================================
-    window.toggleTuesdayOption = function() {
-      if (!currentUser || currentUser.role !== 'voter' || isRollingD30) return;
-      const existing = appState.selections[currentUser.studentId];
-      if (existing && existing.chosenSlot) return;
-
-      tuesdayMenuExpanded = !tuesdayMenuExpanded;
-      if (tuesdayMenuExpanded && (!selectedSlotDraft || !selectedSlotDraft.startsWith('tue_'))) {
-        // Default select the first available Tuesday slot when opening Tuesday panel
-        const firstFreeTue = TUE_SLOT_IDS.find(tid => {
-          const otherMonId = currentUser.studentId === '115605506' ? '115605003' : '115605506';
-          return appState.selections[otherMonId]?.chosenSlot !== tid;
-        }) || 'tue_1';
-        selectedSlotDraft = firstFreeTue;
-      } else if (!tuesdayMenuExpanded && selectedSlotDraft && selectedSlotDraft.startsWith('tue_')) {
-        selectedSlotDraft = null;
-      }
-      playCosmicSound('select');
-      renderVoteView();
-    };
-
     window.selectVoterSlot = function(slotId) {
       if (!currentUser || currentUser.role !== 'voter' || isRollingD30) return;
 
-      // If user already locked in a choice, inform them they already completed selection
       const existing = appState.selections[currentUser.studentId];
-      if (existing && existing.chosenSlot) {
-        return;
-      }
-
-      // Check if another Monday voter already took this exact Tuesday slot
-      if (slotId.startsWith('tue_')) {
-        const otherMonId = currentUser.studentId === '115605506' ? '115605003' : '115605506';
-        if (appState.selections[otherMonId]?.chosenSlot === slotId) {
-          return;
-        }
-        tuesdayMenuExpanded = true;
-      }
+      if (existing && existing.chosenSlot) return;
 
       selectedSlotDraft = slotId;
       playCosmicSound('select');
       renderVoteView();
+
+      if (slotId === CUSTOM_SLOT_ID) {
+        setTimeout(() => {
+          const customInput = document.getElementById('customSlotInput');
+          if (customInput) customInput.focus();
+        }, 30);
+      }
     };
 
-    // Generates a unique D30 roll (1..30) that avoids exact ties with other Thursday voters
+    window.handleCustomSlotInput = function(value) {
+      customSlotDraft = value;
+      if (selectedSlotDraft !== CUSTOM_SLOT_ID) {
+        selectedSlotDraft = CUSTOM_SLOT_ID;
+      }
+      updateConfirmButtonState();
+    };
+
+    function updateConfirmButtonState() {
+      if (!currentUser || currentUser.role !== 'voter') return;
+      const existing = appState.selections[currentUser.studentId];
+      if (existing && existing.chosenSlot) return;
+
+      const rollBtn = document.getElementById('confirmAndRollBtn');
+      const rollBtnText = document.getElementById('confirmAndRollBtnText');
+      const mainVal = document.getElementById('d30MainValue');
+      const smallLbl = document.getElementById('d30SmallLabel');
+      if (!rollBtn || !rollBtnText) return;
+
+      if (selectedSlotDraft === CUSTOM_SLOT_ID) {
+        const trimmed = customSlotDraft.trim();
+        if (trimmed.length > 0) {
+          rollBtn.disabled = false;
+          const preview = trimmed.length > 16 ? trimmed.slice(0, 16) + '…' : trimmed;
+          rollBtnText.textContent = `確認送出其他時段「${preview}」並擲骰`;
+          if (!isRollingD30) {
+            mainVal.textContent = '30';
+            smallLbl.textContent = '準備擲骰';
+          }
+        } else {
+          rollBtn.disabled = true;
+          rollBtnText.textContent = '請輸入其他時段內容';
+          if (!isRollingD30) {
+            mainVal.textContent = '--';
+            smallLbl.textContent = 'D30';
+          }
+        }
+      } else if (selectedSlotDraft && getSlotById(selectedSlotDraft)) {
+        const slotObj = getSlotById(selectedSlotDraft);
+        rollBtn.disabled = false;
+        rollBtnText.textContent = `確認選擇 ${slotObj.dateStr} ${slotObj.shortTime} 並擲 30 面骰`;
+        if (!isRollingD30) {
+          mainVal.textContent = '30';
+          smallLbl.textContent = '準備擲骰';
+        }
+      } else {
+        rollBtn.disabled = true;
+        rollBtnText.textContent = '請先選擇一個時段';
+        if (!isRollingD30) {
+          mainVal.textContent = '--';
+          smallLbl.textContent = 'D30';
+        }
+      }
+    }
+
+    // Generates a unique D30 roll (1..30) avoiding exact ties with all other voters
     function generateUniqueD30Roll(forStudentId) {
       const usedRolls = new Set();
-      THU_CLUSTER_IDS.forEach(id => {
+      VOTER_IDS.forEach(id => {
         if (id !== forStudentId && appState.selections[id]?.d30Roll) {
           usedRolls.add(appState.selections[id].d30Roll);
         }
       });
       let roll = Math.floor(Math.random() * 30) + 1;
       let guard = 0;
-      while (usedRolls.has(roll) && guard < 50) {
+      while (usedRolls.has(roll) && guard < 60) {
         roll = Math.floor(Math.random() * 30) + 1;
         guard++;
       }
@@ -1712,35 +1552,26 @@
       const existing = appState.selections[currentUser.studentId];
       if (existing && existing.chosenSlot) return;
 
-      const slotObj = getSlotById(selectedSlotDraft);
-      const otherSlotId = currentUser.votedSlots.find(s => s !== selectedSlotDraft);
-      const needsD30 = currentUser.cluster === 'THU_OVERLAP';
-
-      if (!needsD30) {
-        // Non-overlapping Monday voter! Still give them a celebratory D30 spin or immediate lock-in
-        const bonusRoll = Math.floor(Math.random() * 30) + 1;
-        triggerD30Animation(bonusRoll, () => {
-          appState.selections[currentUser.studentId] = {
-            chosenSlot: selectedSlotDraft,
-            backupSlot: otherSlotId,
-            d30Roll: bonusRoll,
-            timestamp: Date.now()
-          };
-          saveAppState();
-        });
-      } else {
-        // Overlapping Thursday cluster voter! Roll the 30-Sided Die (1 - 30)
-        const finalRoll = generateUniqueD30Roll(currentUser.studentId);
-        triggerD30Animation(finalRoll, () => {
-          appState.selections[currentUser.studentId] = {
-            chosenSlot: selectedSlotDraft,
-            backupSlot: otherSlotId,
-            d30Roll: finalRoll,
-            timestamp: Date.now()
-          };
-          saveAppState();
-        });
+      if (selectedSlotDraft === CUSTOM_SLOT_ID && !customSlotDraft.trim()) {
+        const customInput = document.getElementById('customSlotInput');
+        if (customInput) customInput.focus();
+        return;
       }
+
+      const finalRoll = generateUniqueD30Roll(currentUser.studentId);
+      const chosenToSave = selectedSlotDraft;
+      const customTextToSave = chosenToSave === CUSTOM_SLOT_ID ? customSlotDraft.trim() : '';
+
+      triggerD30Animation(finalRoll, () => {
+        appState.selections[currentUser.studentId] = {
+          chosenSlot: chosenToSave,
+          customText: customTextToSave,
+          backupSlot: null,
+          d30Roll: finalRoll,
+          timestamp: Date.now()
+        };
+        saveAppState();
+      });
     };
 
     // =========================================================================
@@ -1763,19 +1594,12 @@
       document.getElementById('welcomeConstellationTag').textContent = currentUser.constellation;
       document.getElementById('welcomeNickname').textContent = currentUser.nickname;
 
-      const isThuOverlap = currentUser.cluster === 'THU_OVERLAP';
       const subtextEl = document.getElementById('welcomeSubtext');
       const badgeEl = document.getElementById('conflictRuleBadge');
 
-      if (isThuOverlap) {
-        subtextEl.textContent = '請從下方您的兩個投選時段擇一，並擲出 30 面骰進行決戰。';
-        badgeEl.className = 'text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
-        badgeEl.innerHTML = `<i class="fa-solid fa-dice-d20 mr-1"></i>重疊時段 · 擲骰模式`;
-      } else {
-        subtextEl.textContent = '請從下方您的專屬時段擇一，或點選「選擇星期二」從 7.~12. (19:00~00:00) 選擇 1 小時時段，確認後立即公布。';
-        badgeEl.className = 'text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        badgeEl.innerHTML = `<i class="fa-solid fa-bolt mr-1"></i>無衝堂 · 立即公布`;
-      }
+      subtextEl.textContent = '六位成員皆可自由選擇星期一 (11/16) 或星期四 (11/19) 任一時段，亦可點選「其他」自行輸入時間。';
+      badgeEl.className = 'text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      badgeEl.innerHTML = `<i class="fa-solid fa-dice-d20 mr-1"></i>全體自選 · 撞期擲骰決勝`;
 
       const existing = appState.selections[currentUser.studentId];
       const alloc = computeAllocationResult();
@@ -1785,157 +1609,133 @@
         const myResolved = alloc.userFinalSlot[currentUser.studentId];
         statusCard.innerHTML = `
           <div class="text-[11px] font-bold text-emerald-400">已完成選擇 · 點數：${existing.d30Roll}</div>
-          <div class="text-xs font-bold text-white mt-0.5">首選：${getSlotShort(existing.chosenSlot)}</div>
+          <div class="text-xs font-bold text-white mt-0.5 break-all">首選：${escapeHtml(getSlotShort(existing.chosenSlot, existing.customText))}</div>
           <div class="text-[11px] mt-1 ${myResolved ? 'text-emerald-300' : 'text-amber-300'} font-mono">
-            ${myResolved ? `最終分配：${getSlotShort(myResolved.slotId)}` : `等待全員完成 (${alloc.thuCompletedCount}/4)`}
+            ${myResolved
+              ? `最終分配：${escapeHtml(getSlotShort(myResolved.slotId, myResolved.customText))}`
+              : `等待全員完成 (${alloc.completedCount}/${alloc.totalVoters})`}
           </div>
         `;
       } else {
         statusCard.innerHTML = `
           <div class="text-[11px] font-bold text-amber-300">尚未選擇時段</div>
-          <div class="text-xs text-slate-300 mt-0.5">請於下方二選一</div>
+          <div class="text-xs text-slate-300 mt-0.5">請自選週一 / 週四或填寫其他</div>
         `;
       }
 
-      const container = document.getElementById('voterSlotCardsContainer');
-      const primaryCardsHtml = currentUser.votedSlots.map((slotId, idx) => {
-        const slot = getSlotById(slotId);
-        const isLockedChoice = existing && existing.chosenSlot === slotId;
-        const isBackupChoice = existing && existing.backupSlot === slotId;
-        const isDraftSelected = (!existing && selectedSlotDraft === slotId) || isLockedChoice;
+      const monSlots = TIME_SLOTS.filter(s => s.dayGroup === 'MON');
+      const thuSlots = TIME_SLOTS.filter(s => s.dayGroup === 'THU');
 
-        const otherVotersNames = slot.voters
-          .filter(v => v !== currentUser.studentId)
-          .map(v => USERS[v].nickname);
-
-        const hasPotentialOverlap = otherVotersNames.length > 0;
+      const renderSlotGrid = (slots, accentColor) => slots.map(slot => {
+        const isLockedChoice = existing && existing.chosenSlot === slot.id;
+        const isDraftSelected = (!existing && selectedSlotDraft === slot.id) || isLockedChoice;
 
         return `
-          <div
-            onclick="selectVoterSlot('${slotId}')"
-            class="p-4 cursor-pointer relative overflow-hidden ${
+          <button
+            type="button"
+            onclick="selectVoterSlot('${slot.id}')"
+            ${existing ? 'disabled' : ''}
+            class="p-3.5 text-left relative overflow-hidden flex items-center justify-between gap-2.5 ${
               isDraftSelected ? 'glass-card glass-card-selected' : 'glass-card'
-            } ${existing ? 'cursor-default' : ''}"
+            } ${existing && !isLockedChoice ? 'opacity-50 cursor-default' : ''}"
           >
-            <div class="flex items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-mono text-starlight-gold">時段 0${idx + 1}</span>
-                  ${hasPotentialOverlap
-                    ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">重疊：${otherVotersNames.join('、')}</span>`
-                    : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">獨立時段</span>`
-                  }
-                </div>
-                <div class="text-base sm:text-lg font-bold text-white font-mono">${slot.label}</div>
-              </div>
-
-              <div class="shrink-0">
-                ${isLockedChoice
-                  ? `<span class="px-2.5 py-1 rounded-lg bg-starlight-gold text-cosmos-950 font-bold text-xs">已選首選</span>`
-                  : isBackupChoice
-                  ? `<span class="px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-slate-400 text-xs">候補時段</span>`
-                  : isDraftSelected
-                  ? `<div class="w-7 h-7 rounded-full bg-starlight-gold text-cosmos-950 flex items-center justify-center"><i class="fa-solid fa-check text-xs"></i></div>`
-                  : `<div class="w-7 h-7 rounded-full border border-white/20"></div>`
-                }
-              </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono ${isDraftSelected ? 'text-starlight-gold' : accentColor}">${slot.dateStr}</div>
+              <div class="text-sm sm:text-base font-bold text-white font-mono">${slot.shortTime}</div>
             </div>
-          </div>
+            <div class="shrink-0">
+              ${isLockedChoice
+                ? `<span class="px-2 py-0.5 rounded-md bg-starlight-gold text-cosmos-950 font-bold text-[10px]">已選</span>`
+                : isDraftSelected
+                ? `<div class="w-6 h-6 rounded-full bg-starlight-gold text-cosmos-950 flex items-center justify-center"><i class="fa-solid fa-check text-[10px]"></i></div>`
+                : `<div class="w-6 h-6 rounded-full border border-white/20"></div>`
+              }
+            </div>
+          </button>
         `;
       }).join('');
 
-      let tuesdayCardHtml = '';
-      if (currentUser.canChooseTuesday) {
-        const isTueLocked = Boolean(existing && existing.chosenSlot && existing.chosenSlot.startsWith('tue_'));
-        const isTueDraft = Boolean(!existing && selectedSlotDraft && selectedSlotDraft.startsWith('tue_'));
-        const showSubMenu = tuesdayMenuExpanded || isTueLocked || isTueDraft;
-        const otherMonId = currentUser.studentId === '115605506' ? '115605003' : '115605506';
-        const otherMonChosen = appState.selections[otherMonId]?.chosenSlot || null;
+      const isCustomLocked = Boolean(existing && existing.chosenSlot === CUSTOM_SLOT_ID);
+      const isCustomSelected = (!existing && selectedSlotDraft === CUSTOM_SLOT_ID) || isCustomLocked;
+      const displayedCustomText = isCustomLocked ? (existing.customText || '') : customSlotDraft;
 
-        const tueSlotsButtonsHtml = TUE_SLOT_IDS.map((tid) => {
-          const tSlot = getSlotById(tid);
-          const isTakenByOther = otherMonChosen === tid;
-          const isThisSelected = (existing && existing.chosenSlot === tid) || (!existing && selectedSlotDraft === tid);
-
-          return `
-            <button
-              type="button"
-              onclick="event.stopPropagation(); selectVoterSlot('${tid}')"
-              ${(existing || isTakenByOther) ? 'disabled' : ''}
-              class="p-3 rounded-xl text-left transition-all flex items-center justify-between gap-2 border ${
-                isThisSelected
-                  ? 'bg-starlight-gold/25 border-starlight-gold text-white shadow-[0_0_20px_rgba(230,198,135,0.3)]'
-                  : isTakenByOther
-                  ? 'bg-black/30 border-white/5 text-slate-500 opacity-50 cursor-not-allowed'
-                  : 'bg-black/35 border-white/15 text-slate-200 hover:border-sky-400/60 hover:bg-white/10'
-              }"
-            >
-              <div>
-                <div class="text-[10px] font-mono ${isThisSelected ? 'text-starlight-gold' : 'text-sky-300'}">11/17 (二) · 1小時單位</div>
-                <div class="text-xs sm:text-sm font-bold font-mono">${tSlot.shortTime}</div>
-              </div>
-              <div class="shrink-0">
-                ${isThisSelected
-                  ? `<span class="px-2 py-0.5 rounded-md bg-starlight-gold text-cosmos-950 font-bold text-[10px]">已選</span>`
-                  : isTakenByOther
-                  ? `<span class="text-[10px] text-rose-300 font-mono">${USERS[otherMonId].nickname} 已選</span>`
-                  : `<i class="fa-regular fa-circle text-xs text-slate-400"></i>`
-                }
-              </div>
-            </button>
-          `;
-        }).join('');
-
-        tuesdayCardHtml = `
-          <div
-            onclick="toggleTuesdayOption()"
-            class="p-4 cursor-pointer relative overflow-hidden ${
-              (isTueDraft || isTueLocked) ? 'glass-card glass-card-selected' : 'glass-card border-sky-400/30'
-            } ${existing ? 'cursor-default' : ''}"
-          >
-            <div class="flex items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[11px] font-mono text-sky-300">額外選項 0${currentUser.votedSlots.length + 1}</span>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
-                    彈性加開 · 7.~12. (1小時1單位)
-                  </span>
-                </div>
-                <div class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                  <span>選擇星期二 (11/17 Tue)</span>
-                  <span class="text-xs font-mono text-starlight-gold">
-                    ${(isTueDraft || isTueLocked) ? '· ' + getSlotShort(existing?.chosenSlot || selectedSlotDraft) : ''}
-                  </span>
-                </div>
-                <p class="text-[11px] text-slate-300">點選展開 19:00 ~ 00:00 (7.~12.) 共 5 個一小時時段擇一</p>
-              </div>
-
-              <div class="shrink-0 flex items-center gap-2">
-                ${isTueLocked
-                  ? `<span class="px-2.5 py-1 rounded-lg bg-starlight-gold text-cosmos-950 font-bold text-xs">已選星期二</span>`
-                  : `<div class="w-8 h-8 rounded-full glass-btn flex items-center justify-center text-sky-300">
-                      <i class="fa-solid ${showSubMenu ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs"></i>
-                    </div>`
-                }
-              </div>
-            </div>
-
-            ${showSubMenu ? `
-              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5" onclick="event.stopPropagation()">
-                <div class="flex items-center justify-between text-[11px] text-sky-300 font-mono">
-                  <span><i class="fa-regular fa-clock mr-1"></i>請選擇 11/17 (二) 7.~12. 時段（1小時為1單位）：</span>
-                  <span>19:00 ~ 00:00</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  ${tueSlotsButtonsHtml}
-                </div>
-              </div>
-            ` : ''}
+      const container = document.getElementById('voterSlotCardsContainer');
+      container.innerHTML = `
+        <!-- Monday 11/16 Group -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-300 tracking-wider flex items-center gap-1.5">
+              <i class="fa-regular fa-calendar"></i>
+              <span>11/16 (一) 星期一時段</span>
+            </span>
+            <span class="text-[10px] font-mono text-slate-400">19:00 ~ 23:00</span>
           </div>
-        `;
-      }
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${renderSlotGrid(monSlots, 'text-sky-300')}
+          </div>
+        </div>
 
-      container.innerHTML = primaryCardsHtml + tuesdayCardHtml;
+        <!-- Thursday 11/19 Group -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-300 tracking-wider flex items-center gap-1.5">
+              <i class="fa-regular fa-calendar"></i>
+              <span>11/19 (四) 星期四時段</span>
+            </span>
+            <span class="text-[10px] font-mono text-slate-400">20:00 ~ 00:00</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${renderSlotGrid(thuSlots, 'text-amber-300')}
+          </div>
+        </div>
+
+        <!-- Custom Option Group -->
+        <div
+          onclick="selectVoterSlot('${CUSTOM_SLOT_ID}')"
+          class="p-4 relative overflow-hidden space-y-3 ${
+            isCustomSelected ? 'glass-card glass-card-selected' : 'glass-card border-indigo-400/30'
+          } ${existing ? 'cursor-default' : 'cursor-pointer'}"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  <span>其他（自行輸入時段）</span>
+                </span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+                  自由填寫
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-300">若週一與週四時段皆不合適，請點此並輸入您偏好的日期與時間</p>
+            </div>
+            <div class="shrink-0">
+              ${isCustomLocked
+                ? `<span class="px-2.5 py-1 rounded-lg bg-starlight-gold text-cosmos-950 font-bold text-xs">已選其他</span>`
+                : isCustomSelected
+                ? `<div class="w-6 h-6 rounded-full bg-starlight-gold text-cosmos-950 flex items-center justify-center"><i class="fa-solid fa-check text-[10px]"></i></div>`
+                : `<div class="w-6 h-6 rounded-full border border-white/20"></div>`
+              }
+            </div>
+          </div>
+
+          <div onclick="event.stopPropagation()">
+            <input
+              id="customSlotInput"
+              type="text"
+              maxlength="80"
+              value="${escapeHtml(displayedCustomText)}"
+              onfocus="if (!${Boolean(existing)} && '${selectedSlotDraft || ''}' !== '${CUSTOM_SLOT_ID}') selectVoterSlot('${CUSTOM_SLOT_ID}')"
+              oninput="handleCustomSlotInput(this.value)"
+              ${existing ? 'disabled' : ''}
+              placeholder="例如：11/16 (一) 18:00~19:00 或 11/20 (五) 20:00~21:00"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border ${
+                isCustomSelected ? 'border-starlight-gold/80' : 'border-white/15'
+              } text-white text-xs sm:text-sm placeholder-slate-500 focus:outline-none focus:border-starlight-gold transition-all disabled:opacity-75"
+            />
+          </div>
+        </div>
+      `;
 
       const rollBtn = document.getElementById('confirmAndRollBtn');
       const rollBtnText = document.getElementById('confirmAndRollBtnText');
@@ -1951,222 +1751,162 @@
         smallLbl.textContent = '點數鎖定';
 
         resultBanner.classList.remove('hidden');
-        if (isThuOverlap && !alloc.isThuRevealed) {
+        if (!alloc.isRevealed) {
           resultBanner.className = 'rounded-xl p-2.5 text-center border bg-amber-500/10 border-amber-400/30 text-amber-200 text-xs';
-          resultBanner.innerHTML = `已擲出 <b>${existing.d30Roll}</b> 點 · 等待其他人完成 (${alloc.thuCompletedCount}/4)`;
+          resultBanner.innerHTML = `已擲出 <b>${existing.d30Roll}</b> 點 · 等待全員完成 (${alloc.completedCount}/${alloc.totalVoters})`;
         } else {
-          const finalSlot = alloc.userFinalSlot[currentUser.studentId]?.slotId || existing.chosenSlot;
-          resultBanner.className = 'rounded-xl p-2.5 text-center border bg-emerald-500/10 border-emerald-400/30 text-emerald-200 text-xs';
-          resultBanner.innerHTML = `最終分配時段：<b>${getSlotShort(finalSlot)}</b>`;
+          const finalInfo = alloc.userFinalSlot[currentUser.studentId];
+          const finalLabel = finalInfo
+            ? getSlotShort(finalInfo.slotId, finalInfo.customText)
+            : getSlotShort(existing.chosenSlot, existing.customText);
+          resultBanner.className = 'rounded-xl p-2.5 text-center border bg-emerald-500/10 border-emerald-400/30 text-emerald-200 text-xs break-all';
+          resultBanner.innerHTML = `最終分配時段：<b>${escapeHtml(finalLabel)}</b>`;
         }
       } else {
         rollBtn.onclick = handleConfirmOrRoll;
         resultBanner.classList.add('hidden');
-        if (!isRollingD30) {
-          mainVal.textContent = selectedSlotDraft ? '30' : '--';
-          smallLbl.textContent = selectedSlotDraft ? '準備擲骰' : 'D30';
-        }
-        if (selectedSlotDraft) {
-          rollBtn.disabled = false;
-          const slotObj = getSlotById(selectedSlotDraft);
-          rollBtnText.textContent = currentUser.cluster === 'THU_OVERLAP'
-            ? `確認選擇 ${slotObj.shortTime} 並擲 30 面骰`
-            : `確認選擇 ${slotObj.shortTime}`;
-        } else {
-          rollBtn.disabled = true;
-          rollBtnText.textContent = '請先選擇一個時段';
-        }
+        updateConfirmButtonState();
       }
     }
 
     function renderResultsView() {
       const alloc = computeAllocationResult();
 
-      const monCompleted = ['115605506', '115605003'].filter(id => Boolean(appState.selections[id]?.chosenSlot)).length;
-      document.getElementById('monClusterStatus').textContent = `${monCompleted} / 2 已公布`;
-
-      const thuStatusEl = document.getElementById('thuClusterStatus');
+      const progressEl = document.getElementById('allProgressStatus');
+      const revealBadgeEl = document.getElementById('resultsRevealBadge');
+      const monBadgeEl = document.getElementById('monHeaderBadge');
       const thuBadgeEl = document.getElementById('thuHeaderBadge');
-      if (alloc.isThuRevealed) {
-        thuStatusEl.textContent = `4 / 4 已公布`;
-        thuStatusEl.className = 'text-xs font-bold text-emerald-300 font-mono';
-        thuBadgeEl.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        thuBadgeEl.textContent = '已公布結果';
+
+      if (alloc.isRevealed) {
+        progressEl.textContent = `${alloc.completedCount} / ${alloc.totalVoters} 已公布`;
+        progressEl.className = 'text-xs font-bold text-emerald-300 font-mono';
+        revealBadgeEl.className = 'text-[11px] font-mono px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        revealBadgeEl.textContent = '已公布最終結果';
+        monBadgeEl.textContent = '已公布';
+        thuBadgeEl.textContent = '已公布';
       } else {
-        thuStatusEl.textContent = `${alloc.thuCompletedCount} / 4 等待中`;
-        thuStatusEl.className = 'text-xs font-bold text-amber-300 font-mono';
-        thuBadgeEl.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
-        thuBadgeEl.textContent = `等待全員選完 (${alloc.thuCompletedCount}/4)`;
+        progressEl.textContent = `${alloc.completedCount} / ${alloc.totalVoters} 已完成`;
+        progressEl.className = 'text-xs font-bold text-amber-300 font-mono';
+        revealBadgeEl.className = 'text-[11px] font-mono px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        revealBadgeEl.textContent = `等待全員選完 (${alloc.completedCount}/${alloc.totalVoters})`;
+        monBadgeEl.textContent = '保密統計中';
+        thuBadgeEl.textContent = '保密統計中';
       }
 
-      // 1. 星期一 (11/16 MON)
-      const monSlots = TIME_SLOTS.filter(s => s.dayGroup === 'MON');
-      document.getElementById('mondaySlotsList').innerHTML = monSlots.map(slot => {
-        const assigned = alloc.finalSlotToUser[slot.id];
-        const voterId = slot.voters[0];
-        const voterUser = USERS[voterId];
-        const voterHasChosenAny = Boolean(appState.selections[voterId]?.chosenSlot);
-
-        if (assigned) {
-          const u = USERS[assigned.studentId];
-          return `
-            <div class="p-3.5 glass-card border-emerald-400/40 flex items-center justify-between gap-2">
-              <div class="font-mono text-sm font-bold text-white">${slot.label}</div>
-              <span class="px-3 py-1 rounded-lg bg-starlight-gold/20 border border-starlight-gold/40 text-starlight-champagne font-bold text-xs">
-                ${getResultDisplayName(u)}
-              </span>
-            </div>
-          `;
-        } else if (voterHasChosenAny) {
-          return `
-            <div class="p-3.5 glass-card opacity-40 flex items-center justify-between gap-2">
-              <div class="font-mono text-sm text-slate-400 line-through">${slot.label}</div>
-              <span class="text-[11px] text-slate-500">未選</span>
-            </div>
-          `;
-        } else {
-          return `
-            <div class="p-3.5 glass-card flex items-center justify-between gap-2">
-              <div class="font-mono text-sm text-white">${slot.label}</div>
-              <span class="text-[11px] text-slate-400">${getResultDisplayName(voterUser)} (尚未選擇)</span>
-            </div>
-          `;
-        }
-      }).join('');
-
-      // 2. 星期二 (11/17 TUE 7.~12. 一小時一單位)
-      const tueSlots = TIME_SLOTS.filter(s => s.dayGroup === 'TUE');
-      const bothMonVotersDone = ['115605506', '115605003'].every(id => Boolean(appState.selections[id]?.chosenSlot));
-      document.getElementById('tuesdaySlotsList').innerHTML = tueSlots.map(slot => {
-        const assigned = alloc.finalSlotToUser[slot.id];
-        if (assigned) {
-          const u = USERS[assigned.studentId];
-          return `
-            <div class="p-3.5 glass-card border-sky-400/50 flex items-center justify-between gap-2">
-              <div class="font-mono text-sm font-bold text-white">${slot.label}</div>
-              <span class="px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold text-xs">
-                ${getResultDisplayName(u)}
-              </span>
-            </div>
-          `;
-        } else if (bothMonVotersDone) {
-          return `
-            <div class="p-3 glass-card opacity-40 flex items-center justify-between gap-2">
-              <div class="font-mono text-xs sm:text-sm text-slate-400 line-through">${slot.label}</div>
-              <span class="text-[11px] text-slate-500">未選</span>
-            </div>
-          `;
-        } else {
-          return `
-            <div class="p-3 glass-card flex items-center justify-between gap-2">
-              <div class="font-mono text-xs sm:text-sm text-white">${slot.label}</div>
-              <span class="text-[11px] text-sky-300/80">開放 邱宣綺、黃朗峰 選用</span>
-            </div>
-          `;
-        }
-      }).join('');
-
-      // 3. 星期三 (11/18 WED)
-      const wedSlots = TIME_SLOTS.filter(s => s.dayGroup === 'WED');
-      document.getElementById('wednesdaySlotsList').innerHTML = wedSlots.map(slot => {
-        const assigned = alloc.finalSlotToUser[slot.id];
-        const voterId = slot.voters[0];
-        const voterUser = USERS[voterId];
-        const voterHasChosenAny = Boolean(appState.selections[voterId]?.chosenSlot);
-
-        if (assigned) {
-          const u = USERS[assigned.studentId];
-          return `
-            <div class="p-3.5 glass-card border-indigo-400/50 flex items-center justify-between gap-2">
-              <div class="font-mono text-sm font-bold text-white">${slot.label}</div>
-              <span class="px-3 py-1 rounded-lg bg-starlight-gold/20 border border-starlight-gold/40 text-starlight-champagne font-bold text-xs">
-                ${getResultDisplayName(u)}
-              </span>
-            </div>
-          `;
-        } else if (voterHasChosenAny) {
-          return `
-            <div class="p-3.5 glass-card opacity-40 flex items-center justify-between gap-2">
-              <div class="font-mono text-sm text-slate-400 line-through">${slot.label}</div>
-              <span class="text-[11px] text-slate-500">未選</span>
-            </div>
-          `;
-        } else {
-          return `
-            <div class="p-3.5 glass-card flex items-center justify-between gap-2">
-              <div class="font-mono text-sm text-white">${slot.label}</div>
-              <span class="text-[11px] text-slate-400">${getResultDisplayName(voterUser)} (尚未選擇)</span>
-            </div>
-          `;
-        }
-      }).join('');
-
-      const thuSlots = TIME_SLOTS.filter(s => s.dayGroup === 'THU');
-      document.getElementById('thursdaySlotsList').innerHTML = thuSlots.map(slot => {
-        const voterNames = slot.voters.map(id => getResultDisplayName(USERS[id])).join('、');
-
-        if (alloc.isThuRevealed) {
-          const assigned = alloc.finalSlotToUser[slot.id];
-          if (assigned) {
-            const u = USERS[assigned.studentId];
-            return `
-              <div class="p-3.5 glass-card border-starlight-gold/50 flex items-center justify-between gap-2">
-                <div>
-                  <div class="font-mono text-sm font-bold text-white">${slot.label}</div>
-                  <div class="text-[11px] font-mono text-starlight-gold">🎲 點數：${assigned.d30Roll || '--'}</div>
+      const renderDaySlots = (dayGroup, borderAccent) => {
+        const slots = TIME_SLOTS.filter(s => s.dayGroup === dayGroup);
+        return slots.map(slot => {
+          if (alloc.isRevealed) {
+            const assigned = alloc.finalSlotToUser[slot.id];
+            if (assigned) {
+              const u = USERS[assigned.studentId];
+              return `
+                <div class="p-3.5 glass-card ${borderAccent} flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-mono text-sm font-bold text-white">${slot.label}</div>
+                    <div class="text-[11px] font-mono text-starlight-gold">🎲 點數：${assigned.d30Roll || '--'} · ${escapeHtml(assigned.status === 'BACKUP_ASSIGNED' ? '順延分配' : '首選分配')}</div>
+                  </div>
+                  <span class="px-3 py-1 rounded-lg bg-starlight-gold/25 border border-starlight-gold text-white font-bold text-xs shrink-0">
+                    ${escapeHtml(getResultDisplayName(u))}
+                  </span>
                 </div>
-                <span class="px-3 py-1 rounded-lg bg-starlight-gold/25 border border-starlight-gold text-white font-bold text-xs">
-                  ${getResultDisplayName(u)}
+              `;
+            } else {
+              return `
+                <div class="p-3.5 glass-card opacity-45 flex items-center justify-between gap-2">
+                  <div class="font-mono text-sm text-slate-400">${slot.label}</div>
+                  <span class="text-[11px] text-slate-500">無人選擇</span>
+                </div>
+              `;
+            }
+          } else {
+            return `
+              <div class="p-3.5 glass-card flex items-center justify-between gap-2">
+                <div class="font-mono text-sm font-bold text-white">${slot.label}</div>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 text-[11px] font-mono shrink-0">
+                  <i class="fa-solid fa-lock mr-1 text-amber-300"></i>等待公布
                 </span>
               </div>
             `;
-          } else {
+          }
+        }).join('');
+      };
+
+      document.getElementById('mondaySlotsList').innerHTML = renderDaySlots('MON', 'border-sky-400/50');
+      document.getElementById('thursdaySlotsList').innerHTML = renderDaySlots('THU', 'border-starlight-gold/50');
+
+      // Custom Entries Section
+      const customCountTag = document.getElementById('customCountTag');
+      const customListEl = document.getElementById('customSlotsList');
+      if (!alloc.isRevealed) {
+        customCountTag.textContent = '保密中';
+        customListEl.innerHTML = `
+          <div class="text-xs text-slate-400 py-1.5 text-center">
+            全員完成選擇後，將於此顯示選擇「其他」之自填時段內容。
+          </div>
+        `;
+      } else {
+        customCountTag.textContent = `${alloc.customEntries.length} 人選擇`;
+        if (alloc.customEntries.length === 0) {
+          customListEl.innerHTML = `
+            <div class="text-xs text-slate-400 py-1.5 text-center">目前無人選擇「其他（自行輸入）」時段。</div>
+          `;
+        } else {
+          customListEl.innerHTML = alloc.customEntries.map(entry => {
+            const u = USERS[entry.studentId];
             return `
-              <div class="p-3.5 glass-card opacity-50 flex items-center justify-between gap-2">
-                <div class="font-mono text-sm text-slate-300">${slot.label}</div>
-                <span class="text-[11px] text-slate-400">無人分配</span>
+              <div class="p-3.5 glass-card border-indigo-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="text-sm font-bold text-white break-all">${escapeHtml(entry.customText || '（未填寫內容）')}</div>
+                  <div class="text-[11px] font-mono text-indigo-300">🎲 點數：${entry.d30Roll || '--'} · 自行輸入時段</div>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-indigo-500/25 border border-indigo-400/50 text-indigo-100 font-bold text-xs shrink-0 self-start sm:self-center">
+                  ${escapeHtml(getResultDisplayName(u))}
+                </span>
               </div>
             `;
-          }
-        } else {
-          const finishedCount = slot.voters.filter(id => Boolean(appState.selections[id]?.chosenSlot)).length;
-          return `
-            <div class="p-3.5 glass-card flex items-center justify-between gap-2">
-              <div>
-                <div class="font-mono text-sm font-bold text-white">${slot.label}</div>
-                <div class="text-[11px] text-slate-400">${voterNames}</div>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-mono shrink-0">
-                <i class="fa-solid fa-lock mr-1"></i>${finishedCount}/${slot.voters.length} 已選
-              </span>
-            </div>
-          `;
+          }).join('');
         }
-      }).join('');
+      }
 
+      // Battle Log & Overview Section
       const logContent = document.getElementById('d30BattleLogContent');
       const logStatusTag = document.getElementById('battleLogStatusTag');
 
-      if (!alloc.isThuRevealed) {
-        logStatusTag.textContent = `保密中 (${alloc.thuCompletedCount}/4)`;
+      if (!alloc.isRevealed) {
+        logStatusTag.textContent = `保密中 (${alloc.completedCount}/${alloc.totalVoters})`;
         logContent.innerHTML = `
           <div class="text-xs text-slate-400 py-2 text-center">
-            重疊時段將於 4 位投票者全數選完後統一公布結果。
+            全部 ${alloc.totalVoters} 位成員選完後將統一揭曉分配結果與 30 面骰對決紀錄。
           </div>
         `;
       } else {
         logStatusTag.textContent = '已揭曉';
-        logContent.innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            ${THU_CLUSTER_IDS.map(id => {
+        const clashHtml = alloc.battleLogs.length > 0
+          ? `<div class="space-y-2">
+              ${alloc.battleLogs.map(log => `
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs">
+                  <div class="font-bold text-amber-300">${escapeHtml(log.title)}</div>
+                  <div class="text-slate-200 mt-0.5 leading-relaxed">${escapeHtml(log.detail)}</div>
+                </div>
+              `).join('')}
+            </div>`
+          : `<div class="text-xs text-emerald-300/90 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+              <i class="fa-solid fa-sparkles mr-1.5"></i>本次無人撞期，所有成員皆直接獲得首選時段！
+            </div>`;
+
+        const cardsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${VOTER_IDS.map(id => {
               const rec = appState.selections[id];
               const u = USERS[id];
-              const finalSlot = alloc.userFinalSlot[id];
+              const finalInfo = alloc.userFinalSlot[id];
+              const finalText = finalInfo ? getSlotShort(finalInfo.slotId, finalInfo.customText) : '--';
               return `
-                <div class="glass-card p-2.5 flex items-center justify-between gap-2">
+                <div class="glass-card p-3 flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="text-xs font-bold text-white truncate">${getResultDisplayName(u)}</div>
-                    <div class="text-[10px] text-emerald-300 font-mono">${finalSlot ? getSlotShort(finalSlot.slotId) : '--'}</div>
+                    <div class="text-xs font-bold text-white truncate">${escapeHtml(getResultDisplayName(u))}</div>
+                    <div class="text-[11px] text-emerald-300 font-mono truncate" title="${escapeHtml(finalText)}">${escapeHtml(finalText)}</div>
                   </div>
                   <div class="text-sm font-black font-mono gold-gradient-text shrink-0">🎲 ${rec?.d30Roll ?? '--'}</div>
                 </div>
@@ -2174,6 +1914,8 @@
             }).join('')}
           </div>
         `;
+
+        logContent.innerHTML = clashHtml + cardsHtml;
       }
     }
 
@@ -2193,27 +1935,28 @@
       tbody.innerHTML = VOTER_IDS.map(uid => {
         const u = USERS[uid];
         const rec = appState.selections[uid];
-        const previewResolved = u.cluster === 'THU_OVERLAP' ? alloc.resolvedUserMap[uid] : alloc.userFinalSlot[uid];
-        const votedLabels = u.votedSlots.map(sid => getSlotShort(sid)).join(' / ') + (u.canChooseTuesday ? ' + 11/17(二) 19:00~00:00' : '');
+        const previewResolved = alloc.resolvedUserMap[uid];
 
         return `
           <tr class="hover:bg-white/[0.03]">
             <td class="py-2.5 px-3">
               <div class="font-mono text-[10px] text-starlight-gold">${u.studentId}</div>
-              <div class="font-bold text-white">${getResultDisplayName(u)}</div>
+              <div class="font-bold text-white">${escapeHtml(getResultDisplayName(u))}</div>
             </td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-slate-400">${votedLabels}</td>
             <td class="py-2.5 px-3 text-[11px]">
               ${rec?.chosenSlot ? `<span class="text-emerald-300 font-bold">已選擇</span>` : `<span class="text-slate-500">未選擇</span>`}
             </td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-sky-300">
-              ${rec?.chosenSlot ? getSlotShort(rec.chosenSlot) : '--'}
+            <td class="py-2.5 px-3 text-[11px] font-mono text-slate-300">
+              ${rec?.chosenSlot ? escapeHtml(getDayTypeLabel(rec.chosenSlot)) : '--'}
+            </td>
+            <td class="py-2.5 px-3 font-mono text-[11px] text-sky-300 max-w-[200px] break-all">
+              ${rec?.chosenSlot ? escapeHtml(getSlotShort(rec.chosenSlot, rec.customText)) : '--'}
             </td>
             <td class="py-2.5 px-3 font-mono text-xs text-starlight-gold font-bold">
               ${rec?.d30Roll ? `🎲 ${rec.d30Roll}` : '--'}
             </td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-emerald-300 font-bold">
-              ${previewResolved ? getSlotShort(previewResolved.slotId) : '--'}
+            <td class="py-2.5 px-3 font-mono text-[11px] text-emerald-300 font-bold max-w-[200px] break-all">
+              ${previewResolved ? escapeHtml(getSlotShort(previewResolved.slotId, previewResolved.customText)) : '--'}
             </td>
             <td class="py-2.5 px-3 text-right space-x-1 whitespace-nowrap">
               <button onclick="adminSimulateSingleUser('${uid}')" class="px-2.5 py-1 glass-btn text-sky-300 text-[11px]">代擲</button>
@@ -2227,20 +1970,34 @@
     // =========================================================================
     // 8. ADMIN CONTROLS & CUSTOM MODALS
     // =========================================================================
-    window.adminSimulateSingleUser = function(uid) {
-      const u = USERS[uid];
-      if (!u || u.role !== 'voter') return;
-      const randomIdx = Math.floor(Math.random() * u.votedSlots.length);
-      const chosen = u.votedSlots[randomIdx];
-      const backup = u.votedSlots.find(s => s !== chosen);
+    function createSimulatedSelection(uid) {
+      // 85% pick a random Mon/Thu slot, 15% simulate a custom self-entered option
+      const useCustom = Math.random() < 0.15;
       const roll = generateUniqueD30Roll(uid);
-
-      appState.selections[uid] = {
-        chosenSlot: chosen,
-        backupSlot: backup,
+      if (useCustom) {
+        const samples = ['11/16 (一) 18:00~19:00', '11/19 (四) 19:00~20:00', '11/20 (五) 20:00~21:00'];
+        return {
+          chosenSlot: CUSTOM_SLOT_ID,
+          customText: samples[Math.floor(Math.random() * samples.length)],
+          backupSlot: null,
+          d30Roll: roll,
+          timestamp: Date.now()
+        };
+      }
+      const randomSlot = ALL_FIXED_SLOT_IDS[Math.floor(Math.random() * ALL_FIXED_SLOT_IDS.length)];
+      return {
+        chosenSlot: randomSlot,
+        customText: '',
+        backupSlot: null,
         d30Roll: roll,
         timestamp: Date.now()
       };
+    }
+
+    window.adminSimulateSingleUser = function(uid) {
+      const u = USERS[uid];
+      if (!u || u.role !== 'voter') return;
+      appState.selections[uid] = createSimulatedSelection(uid);
       playCosmicSound('select');
       saveAppState();
     };
@@ -2248,17 +2005,7 @@
     window.adminSimulateRemaining = function() {
       VOTER_IDS.forEach(uid => {
         if (!appState.selections[uid]?.chosenSlot) {
-          const u = USERS[uid];
-          const randomIdx = Math.floor(Math.random() * u.votedSlots.length);
-          const chosen = u.votedSlots[randomIdx];
-          const backup = u.votedSlots.find(s => s !== chosen);
-          const roll = generateUniqueD30Roll(uid);
-          appState.selections[uid] = {
-            chosenSlot: chosen,
-            backupSlot: backup,
-            d30Roll: roll,
-            timestamp: Date.now()
-          };
+          appState.selections[uid] = createSimulatedSelection(uid);
         }
       });
       playCosmicSound('win');
@@ -2282,7 +2029,7 @@
       const modal = document.getElementById('customModal');
       document.getElementById('modalTitle').textContent = '確定要全部重置嗎？';
       document.getElementById('modalSubtitle').textContent = '管理員系統確認';
-      document.getElementById('modalBody').textContent = '這將清空所有投票者的時段選擇與 30 面骰點數紀錄，讓所有人重新選擇。';
+      document.getElementById('modalBody').textContent = '這將清空所有投票者的時段選擇（包含其他自填內容）與 30 面骰點數紀錄，讓所有人重新選擇。';
       document.getElementById('modalActions').innerHTML = `
         <button onclick="closeCustomModal()" class="px-4 py-2 glass-btn text-xs text-slate-300">取消</button>
         <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">確定重置</button>
@@ -2294,6 +2041,7 @@
     window.confirmResetAll = function() {
       appState = createInitialState();
       selectedSlotDraft = null;
+      customSlotDraft = '';
       closeCustomModal();
       saveAppState();
     };
@@ -2310,7 +2058,6 @@
     const d30Canvas = document.getElementById('d30Canvas');
     const d30Ctx = d30Canvas.getContext('2d');
 
-    // Golden ratio for true Rhombic Triacontahedron (30 rhombic faces, 32 vertices)
     const PHI = (1 + Math.sqrt(5)) / 2;
     let d30Vertices = [];
     let d30Faces = [];
@@ -2319,12 +2066,8 @@
     let d30Particles = [];
 
     function buildRhombicTriacontahedron() {
-      // Build exact 32 vertices of a Rhombic Triacontahedron (dual of icosidodecahedron)
-      // Easier & ultra-clean construction: Start with the 30 midpoints of an icosahedron's edges as face normals,
-      // or construct the 12 icosahedron vertices + 20 dodecahedron vertices scaled appropriately!
       const rawVerts = [];
 
-      // 12 vertices of Icosahedron: (0, ±1, ±PHI) cyclic permutations
       const icoScale = 1.0;
       for (let s1 of [-1, 1]) {
         for (let s2 of [-1, 1]) {
@@ -2334,8 +2077,6 @@
         }
       }
 
-      // 20 vertices of Dodecahedron: (±1, ±1, ±1) and (0, ±1/PHI, ±PHI) cyclic
-      // Scaled so they form planar rhombic faces with the 12 icosahedron vertices
       const dodScale = 1 / PHI;
       for (let x of [-1, 1]) {
         for (let y of [-1, 1]) {
@@ -2352,14 +2093,11 @@
         }
       }
 
-      // Normalize all 32 vertices to sphere radius for a jewel-like 30-faceted celestial polyhedron
       d30Vertices = rawVerts.map(v => {
         const len = Math.hypot(v[0], v[1], v[2]);
         return [v[0] / len, v[1] / len, v[2] / len];
       });
 
-      // Find the 30 rhombic faces by pairing each of the 12 icosahedral vertices (indices 0..11)
-      // with adjacent icosahedral vertices and their shared 2 dodecahedral vertices (indices 12..31)
       d30Faces = [];
       let faceNum = 1;
       for (let i = 0; i < 12; i++) {
@@ -2367,9 +2105,7 @@
           const vi = d30Vertices[i];
           const vj = d30Vertices[j];
           const distIco = Math.hypot(vi[0] - vj[0], vi[1] - vj[1], vi[2] - vj[2]);
-          // Adjacent icosahedron vertices have normalized distance ~ 1.05146
           if (distIco > 0.95 && distIco < 1.15) {
-            // Find the 2 dodecahedron vertices closest to the midpoint of (vi, vj)
             const mid = [(vi[0] + vj[0]) / 2, (vi[1] + vj[1]) / 2, (vi[2] + vj[2]) / 2];
             const candidates = [];
             for (let k = 12; k < 32; k++) {
@@ -2390,13 +2126,10 @@
     }
 
     function rotatePoint([x, y, z], ax, ay, az) {
-      // Rotate X
       let y1 = y * Math.cos(ax) - z * Math.sin(ax);
       let z1 = y * Math.sin(ax) + z * Math.cos(ax);
-      // Rotate Y
       let x2 = x * Math.cos(ay) + z1 * Math.sin(ay);
       let z2 = -x * Math.sin(ay) + z1 * Math.cos(ay);
-      // Rotate Z
       let x3 = x2 * Math.cos(az) - y1 * Math.sin(az);
       let y3 = x2 * Math.sin(az) + y1 * Math.cos(az);
       return [x3, y3, z2];
@@ -2410,12 +2143,10 @@
       if (rollBtn) rollBtn.disabled = true;
       smallLbl.textContent = 'ROLLING D30...';
 
-      // High-velocity spin burst
       velX = 0.22;
       velY = 0.28;
       velZ = 0.16;
 
-      // Spawn celebratory golden particles
       for (let i = 0; i < 45; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 1 + Math.random() * 3.5;
@@ -2437,7 +2168,6 @@
         mainVal.textContent = randomPreview;
         if (ticks % 2 === 0) playCosmicSound('tick');
 
-        // Smooth deceleration
         velX *= 0.91;
         velY *= 0.91;
         velZ *= 0.91;
@@ -2466,7 +2196,6 @@
       const radius = 102;
       const cx = 150, cy = 150;
 
-      // Transform vertices
       const transformed = d30Vertices.map(v => {
         const [rx, ry, rz] = rotatePoint(v, rotX, rotY, rotZ);
         const perspective = 320 / (320 - rz * radius);
@@ -2477,7 +2206,6 @@
         };
       });
 
-      // Compute face depths and sort back-to-front (Painter's Algorithm)
       const sortedFaces = d30Faces.map(f => {
         const pts = f.indices.map(idx => transformed[idx]);
         const avgZ = (pts[0].z + pts[1].z + pts[2].z + pts[3].z) / 4;
@@ -2493,7 +2221,6 @@
         d30Ctx.lineTo(pts[3].x, pts[3].y);
         d30Ctx.closePath();
 
-        // Shade based on Z depth
         const brightness = Math.max(0.08, (avgZ + 1) / 2);
         if (avgZ > 0) {
           d30Ctx.fillStyle = `rgba(18, 28, 62, ${0.45 + brightness * 0.4})`;
@@ -2510,7 +2237,6 @@
         d30Ctx.stroke();
       });
 
-      // Update & draw particles
       for (let i = d30Particles.length - 1; i >= 0; i--) {
         const p = d30Particles[i];
         p.x += p.vx;
@@ -2529,7 +2255,6 @@
       requestAnimationFrame(renderD30Frame);
     }
 
-    // Allow dragging the D30 die with mouse/touch
     let isDraggingDie = false;
     let lastMouseX = 0, lastMouseY = 0;
     d30Canvas.addEventListener('pointerdown', (e) => {
